@@ -77,7 +77,8 @@ class Launcher {
             catch(Exception){status="增强未连接，保留原生界面";}
         }){IsBackground=true};
         worker.Start();
-        using(var tray=new NotifyIcon{Icon=SystemIcons.Information,Visible=true})
+        using(var icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath))
+        using(var tray=new NotifyIcon{Icon=icon,Visible=true})
         using(var menu=new ContextMenuStrip())
         using(var clock=new System.Windows.Forms.Timer{Interval=1200}) {
             var label=menu.Items.Add(status);
@@ -123,4 +124,3 @@ class Launcher {
         }
     }
 }
-

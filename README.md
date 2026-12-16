@@ -14,12 +14,14 @@
 
 需要 Windows x64、已安装的 Codex 桌面应用和本机会话日志。当前支持包系列名为 `OpenAI.Codex_2p2nqsd0c76g0`、主程序为 `app\ChatGPT.exe` 的版本。
 
-1. 如果仓库的 Releases 提供了 `CodexMeterLauncher.exe`，可下载可信版本。也可以按下文从源码编译。
+1. 从 Releases 下载 Windows x64 压缩包，解压到固定目录。也可以按下文从源码编译。
 2. 等待正在执行的任务结束，保存工作，从系统托盘完全退出 Codex。仅关闭窗口可能仍会保留后台进程。
 3. 双击 `CodexMeterLauncher.exe`。启动器会查找已安装的客户端并启动它。
 4. 打开已有的本地会话，等待片刻。能匹配到完整日志的回复下方会出现统计栏。
 
-右击系统托盘里的信息图标，可以查看匹配状态，或选择「暂停显示」「恢复显示」。下次想继续使用统计栏，仍需从启动器打开 Codex。
+右击系统托盘里的蓝色 Codex Meter 图标，可以查看匹配状态，或选择「暂停显示」「恢复显示」。下次想继续使用统计栏，仍需从启动器打开 Codex。
+
+**桌面快捷方式**　右击解压后的 `CodexMeterLauncher.exe`，选择「显示更多选项 → 发送到 → 桌面快捷方式」。图标已嵌入程序，无需单独放置图标文件。
 
 **恢复原版**　正常退出 Codex，等待启动器随之退出，再从原快捷方式打开即可。请勿在任务运行时强制结束启动器，调试管道断开可能导致关联客户端退出。
 
@@ -53,6 +55,7 @@
 | [Launcher.cs](Launcher/Launcher.cs) | 定位安装包、启动客户端、管理托盘和页面状态 |
 | [Bridge.cs](Launcher/Bridge.cs) | 管道通信、页面匹配和用量查询 |
 | [Usage.cs](Launcher/Usage.cs) | 增量读取日志，按轮次汇总、去重 |
+| [CodexMeter.ico](Launcher/CodexMeter.ico) | 程序和托盘图标，附 [SVG 源文件](Launcher/CodexMeter.svg) |
 | [bar.js](Launcher/bar.js) | 匹配页面上的回复，渲染和更新统计栏 |
 
 ## 数据与权限
