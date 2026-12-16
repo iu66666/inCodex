@@ -1,0 +1,12 @@
+*.exe
+*.pdb
+*.zip
+*.log
+*.jsonl
+*.sqlite*
+.env
+.codex/
+.vs/
+bin/
+obj/
+work/
