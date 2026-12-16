@@ -1,4 +1,6 @@
-# Codex Meter
+# inCodex
+
+原名 Codex Meter。 [下载 Windows x64 版](https://github.com/iu66666/inCodex/releases/latest) · [版本记录](https://github.com/iu66666/inCodex/releases)
 
 在 Windows 版 Codex 的每轮回复下方，查看这一轮用了多少 Token、有多少输入命中了缓存，以及整轮任务花了多久。
 
@@ -16,12 +18,12 @@
 
 1. 从 Releases 下载 Windows x64 压缩包，解压到固定目录。也可以按下文从源码编译。
 2. 等待正在执行的任务结束，保存工作，从系统托盘完全退出 Codex。仅关闭窗口可能仍会保留后台进程。
-3. 双击 `CodexMeterLauncher.exe`。启动器会查找已安装的客户端并启动它。
+3. 双击 `inCodex.exe`（v1.0.1 及更早版本为 `CodexMeterLauncher.exe`）。启动器会查找已安装的客户端并启动它。
 4. 打开已有的本地会话，等待片刻。能匹配到完整日志的回复下方会出现统计栏。
 
-右击系统托盘里的蓝色 Codex Meter 图标，可以查看匹配状态，或选择「暂停显示」「恢复显示」。下次想继续使用统计栏，仍需从启动器打开 Codex。
+右击系统托盘里的蓝色 inCodex 图标，可以查看匹配状态，或选择「暂停显示」「恢复显示」。下次想继续使用统计栏，仍需从启动器打开 Codex。
 
-**桌面快捷方式**　右击解压后的 `CodexMeterLauncher.exe`，选择「显示更多选项 → 发送到 → 桌面快捷方式」。图标已嵌入程序，无需单独放置图标文件。
+**桌面快捷方式**　右击解压后的 `inCodex.exe`，选择「显示更多选项 → 发送到 → 桌面快捷方式」。图标已嵌入程序，无需单独放置图标文件。
 
 **恢复原版**　正常退出 Codex，等待启动器随之退出，再从原快捷方式打开即可。请勿在任务运行时强制结束启动器，调试管道断开可能导致关联客户端退出。
 
@@ -48,14 +50,14 @@
 .\Launcher\build.ps1
 ```
 
-生成的 `CodexMeterLauncher.exe` 位于仓库根目录。界面脚本已嵌入 EXE，运行时不需要另行复制脚本。修改 `bar.js` 后需要重新编译。
+生成的 `inCodex.exe` 位于仓库根目录。界面脚本已嵌入 EXE，运行时不需要另行复制脚本。修改 `bar.js` 后需要重新编译。
 
 | 文件 | 职责 |
 | --- | --- |
 | [Launcher.cs](Launcher/Launcher.cs) | 定位安装包、启动客户端、管理托盘和页面状态 |
 | [Bridge.cs](Launcher/Bridge.cs) | 管道通信、页面匹配和用量查询 |
 | [Usage.cs](Launcher/Usage.cs) | 增量读取日志，按轮次汇总、去重 |
-| [CodexMeter.ico](Launcher/CodexMeter.ico) | 程序和托盘图标，附 [SVG 源文件](Launcher/CodexMeter.svg) |
+| [inCodex.ico](Launcher/inCodex.ico) | 程序和托盘图标，附 [SVG 源文件](Launcher/inCodex.svg) |
 | [bar.js](Launcher/bar.js) | 匹配页面上的回复，渲染和更新统计栏 |
 
 ## 数据与权限
@@ -82,6 +84,6 @@
 
 ## 许可证
 
-Codex Meter 采用 [MIT License](./LICENSE)。分发本项目或其重要部分时，请保留版权声明和许可声明。
+inCodex 采用 [MIT License](./LICENSE)。分发本项目或其重要部分时，请保留版权声明和许可声明。
 
 本许可仅适用于本项目，不涵盖 OpenAI 的客户端、商标或其他第三方项目。

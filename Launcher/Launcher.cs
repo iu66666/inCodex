@@ -93,10 +93,10 @@ class Launcher {
                     Application.ExitThread(); return;
                 }
                 label.Text=start.Elapsed.TotalSeconds>25 && status=="等待 Codex 页面" ? "客户端未响应管道" : status;
-                tray.Text="Codex Meter · "+label.Text;
+                tray.Text="inCodex · "+label.Text;
                 if(!warned && start.Elapsed.TotalSeconds>25 && (label.Text.Contains("未") || label.Text.Contains("保留"))) {
                     warned=true;
-                    tray.ShowBalloonTip(5000,"Codex Meter",label.Text+"。可继续使用原生界面。",ToolTipIcon.Info);
+                    tray.ShowBalloonTip(5000,"inCodex",label.Text+"。可继续使用原生界面。",ToolTipIcon.Info);
                 }
             };
             clock.Start(); Application.Run(); tray.Visible=false;
@@ -108,10 +108,11 @@ class Launcher {
             catch(Exception){return p.MainWindowHandle!=IntPtr.Zero;}
         });
     }
-    static void Info(string text){MessageBox.Show(text,"Codex Meter",MessageBoxButtons.OK,MessageBoxIcon.Information);}
+    static void Info(string text){MessageBox.Show(text,"inCodex",MessageBoxButtons.OK,MessageBoxIcon.Information);}
     [STAThread] static void Main(){
         Application.EnableVisualStyles();
         bool first;
+        // Share the single-instance lock with releases before the rename.
         using(var mutex=new Mutex(true,@"Local\CodexMeterLauncher_v1",out first)){
             if(!first){Info("增强启动器已运行，请查看系统托盘。");return;}
             try{

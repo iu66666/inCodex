@@ -85,7 +85,7 @@ class Page {
         pipe=p;
         session=(string)p.Call("Target.attachToTarget",new {targetId=target,flatten=true})["sessionId"];
         string frame=p.Call("Page.getFrameTree",null,session)["frameTree"]["frame"]["id"];
-        context=p.Call("Page.createIsolatedWorld",new {frameId=frame,worldName="CodexMeter"},session)["executionContextId"];
+        context=p.Call("Page.createIsolatedWorld",new {frameId=frame,worldName="inCodex"},session)["executionContextId"];
         using(var reader=new StreamReader(Assembly.GetExecutingAssembly().GetManifestResourceStream("bar.js"))) Eval(reader.ReadToEnd());
     }
     public dynamic Eval(string script) {

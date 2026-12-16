@@ -56,13 +56,13 @@
   globalThis.meterPaint = rows => {
     for (const {el,sid,keys} of turns()) {
       const id = keys.find(k => Object.hasOwn(rows, sid + '/' + k));
-      let bar = el.querySelector(':scope > [data-local-codex-meter]');
+      let bar = el.querySelector(':scope > [data-local-in-codex]');
       if (!id) { bar?.remove(); continue; }
       const row = rows[sid + '/' + id];
       if (bar && bar.title === row[6]) continue;
       if (!bar) {
         bar = document.createElement('div');
-        bar.dataset.localCodexMeter = '';
+        bar.dataset.localInCodex = '';
         bar.style.cssText = 'display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:4px 10px;font:12px/18px system-ui;color:inherit;font-variant-numeric:tabular-nums;margin:6px 0 8px;text-align:right';
         el.append(bar);
       }
