@@ -55,6 +55,7 @@
 | 文件 | 职责 |
 | --- | --- |
 | [Launcher.cs](Launcher/Launcher.cs) | 定位安装包、启动客户端、管理托盘和页面状态 |
+| [TaskbarIdentity.cs](Launcher/TaskbarIdentity.cs) | 为缺失应用标识的主窗口补上已注册的 Windows 应用 ID，恢复客户端任务栏图标 |
 | [Bridge.cs](Launcher/Bridge.cs) | 管道通信、页面匹配和用量查询 |
 | [Usage.cs](Launcher/Usage.cs) | 增量读取日志，按轮次汇总、去重 |
 | [inCodex.ico](Launcher/inCodex.ico) | 程序和托盘图标，附 [SVG 源文件](Launcher/inCodex.svg) |

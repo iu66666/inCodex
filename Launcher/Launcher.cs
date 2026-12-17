@@ -10,7 +10,7 @@ using System.Windows.Forms;
 using System.Drawing;
 
 class Launcher {
-    const string Family="OpenAI.Codex_2p2nqsd0c76g0";
+    internal const string Family="OpenAI.Codex_2p2nqsd0c76g0";
     [DllImport("kernel32.dll", CharSet=CharSet.Unicode)]
     static extern int GetPackagesByPackageFamily(string family, ref uint count, IntPtr[] names, ref uint length, IntPtr buffer);
     [DllImport("kernel32.dll", CharSet=CharSet.Unicode)]
@@ -81,6 +81,7 @@ class Launcher {
         using(var tray=new NotifyIcon{Icon=icon,Visible=true})
         using(var menu=new ContextMenuStrip())
         using(var clock=new System.Windows.Forms.Timer{Interval=1200}) {
+            IntPtr linkedWindow=IntPtr.Zero;
             var label=menu.Items.Add(status);
             label.Enabled=false;
             var toggle=menu.Items.Add("暂停显示");
@@ -92,6 +93,11 @@ class Launcher {
                     if(start.Elapsed.TotalSeconds<5 && !Running())Info("启动进程提前退出，请从原入口打开 Codex。");
                     Application.ExitThread(); return;
                 }
+                // A direct launch may lack the package identity used for the taskbar icon.
+                p.process.Refresh();
+                var window=p.process.MainWindowHandle;
+                if(window!=IntPtr.Zero && window!=linkedWindow && TaskbarIdentity.Apply(window,p.process.Id))
+                    linkedWindow=window;
                 label.Text=start.Elapsed.TotalSeconds>25 && status=="等待 Codex 页面" ? "客户端未响应管道" : status;
                 tray.Text="inCodex · "+label.Text;
                 if(!warned && start.Elapsed.TotalSeconds>25 && (label.Text.Contains("未") || label.Text.Contains("保留"))) {
